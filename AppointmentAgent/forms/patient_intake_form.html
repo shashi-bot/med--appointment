@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Patient Intake Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.4;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .clinic-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        .clinic-info {
+            font-size: 14px;
+            color: #666;
+        }
+        .section {
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #f0f0f0;
+            padding: 8px;
+            margin: -15px -15px 15px -15px;
+            border-radius: 5px 5px 0 0;
+        }
+        .form-row {
+            display: flex;
+            margin: 10px 0;
+        }
+        .form-group {
+            flex: 1;
+            margin-right: 15px;
+        }
+        .form-group:last-child {
+            margin-right: 0;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group input[type="text"], 
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 10px 0;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        .radio-item input {
+            margin-right: 8px;
+        }
+        .required {
+            color: red;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .critical {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+        .signature-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+        .signature-line {
+            border-bottom: 1px solid #333;
+            width: 300px;
+            height: 40px;
+            display: inline-block;
+            margin: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="clinic-name">MediCare Allergy & Wellness Center</div>
+        <div class="clinic-info">456 Healthcare Boulevard, Suite 300 | Phone: (555) 123-4567</div>
+        <h2>New Patient Intake Form</h2>
+        <p>Please complete this form and bring it to your appointment or submit online 24 hours before your visit.</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PATIENT INFORMATION</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Last Name <span class="required">*</span></label>
+                <input type="text" name="last_name" required>
+            </div>
+            <div class="form-group">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" name="first_name" required>
+            </div>
+            <div class="form-group">
+                <label>Middle Initial</label>
+                <input type="text" name="middle_initial" maxlength="1">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Date of Birth <span class="required">*</span></label>
+                <input type="text" name="date_of_birth" placeholder="MM/DD/YYYY" required>
+            </div>
+            <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" name="gender" value="male" id="male">
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="gender" value="female" id="female">
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="gender" value="other" id="other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Home Phone</label>
+                <input type="tel" name="home_phone">
+            </div>
+            <div class="form-group">
+                <label>Cell Phone <span class="required">*</span></label>
+                <input type="tel" name="cell_phone" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" name="email" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Street Address <span class="required">*</span></label>
+                <input type="text" name="address" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>City <span class="required">*</span></label>
+                <input type="text" name="city" required>
+            </div>
+            <div class="form-group">
+                <label>State <span class="required">*</span></label>
+                <input type="text" name="state" required>
+            </div>
+            <div class="form-group">
+                <label>ZIP Code <span class="required">*</span></label>
+                <input type="text" name="zip_code" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">EMERGENCY CONTACT</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Emergency Contact Name <span class="required">*</span></label>
+                <input type="text" name="emergency_name" required>
+            </div>
+            <div class="form-group">
+                <label>Relationship <span class="required">*</span></label>
+                <input type="text" name="emergency_relationship" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number <span class="required">*</span></label>
+                <input type="tel" name="emergency_phone" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">INSURANCE INFORMATION</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Primary Insurance</label>
+                <label>Insurance Company:</label>
+                <input type="text" name="primary_insurance">
+                <label style="margin-top: 10px;">Member ID:</label>
+                <input type="text" name="primary_member_id">
+                <label style="margin-top: 10px;">Group Number:</label>
+                <input type="text" name="primary_group">
+            </div>
+            <div class="form-group">
+                <label>Secondary Insurance (if applicable)</label>
+                <label>Insurance Company:</label>
+                <input type="text" name="secondary_insurance">
+                <label style="margin-top: 10px;">Member ID:</label>
+                <input type="text" name="secondary_member_id">
+                <label style="margin-top: 10px;">Group Number:</label>
+                <input type="text" name="secondary_group">
+            </div>
+        </div>
+        <p><strong>Note:</strong> Please bring insurance cards and photo ID to your appointment.</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">CHIEF COMPLAINT & SYMPTOMS</div>
+        <div class="form-group">
+            <label>What is the primary reason for your visit today? <span class="required">*</span></label>
+            <textarea name="chief_complaint" placeholder="Please describe your main concern or symptoms..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>How long have you been experiencing these symptoms?</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="symptom_duration" value="less_than_1_week" id="duration1">
+                    <label for="duration1">Less than 1 week</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="symptom_duration" value="1_4_weeks" id="duration2">
+                    <label for="duration2">1-4 weeks</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="symptom_duration" value="1_6_months" id="duration3">
+                    <label for="duration3">1-6 months</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="symptom_duration" value="more_than_6_months" id="duration4">
+                    <label for="duration4">More than 6 months</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Please check all symptoms you are currently experiencing:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="sneezing" id="symptom1">
+                    <label for="symptom1">Sneezing</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="runny_nose" id="symptom2">
+                    <label for="symptom2">Runny nose</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="stuffy_nose" id="symptom3">
+                    <label for="symptom3">Stuffy nose</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="itchy_eyes" id="symptom4">
+                    <label for="symptom4">Itchy eyes</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="watery_eyes" id="symptom5">
+                    <label for="symptom5">Watery eyes</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="skin_rash" id="symptom6">
+                    <label for="symptom6">Skin rash/hives</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="wheezing" id="symptom7">
+                    <label for="symptom7">Wheezing</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="shortness_breath" id="symptom8">
+                    <label for="symptom8">Shortness of breath</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="coughing" id="symptom9">
+                    <label for="symptom9">Coughing</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="chest_tightness" id="symptom10">
+                    <label for="symptom10">Chest tightness</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="sinus_pressure" id="symptom11">
+                    <label for="symptom11">Sinus pressure</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="symptoms" value="headaches" id="symptom12">
+                    <label for="symptom12">Headaches</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">ALLERGY HISTORY</div>
+        <div class="form-group">
+            <label>Do you have any known allergies? <span class="required">*</span></label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="known_allergies" value="yes" id="allergies_yes">
+                    <label for="allergies_yes">Yes</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="known_allergies" value="no" id="allergies_no">
+                    <label for="allergies_no">No</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="known_allergies" value="not_sure" id="allergies_unsure">
+                    <label for="allergies_unsure">Not sure</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>If yes, please list all known allergies and reactions:</label>
+            <textarea name="allergy_list" placeholder="Include foods, medications, environmental allergens, etc."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Have you ever had allergy testing before?</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="previous_testing" value="yes" id="testing_yes">
+                    <label for="testing_yes">Yes - When: </label>
+                    <input type="text" name="testing_date" style="width: 100px; margin-left: 10px;">
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="previous_testing" value="no" id="testing_no">
+                    <label for="testing_no">No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Have you ever used an EpiPen or had a severe allergic reaction?</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="epipen_use" value="yes" id="epipen_yes">
+                    <label for="epipen_yes">Yes</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="epipen_use" value="no" id="epipen_no">
+                    <label for="epipen_no">No</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">CURRENT MEDICATIONS</div>
+        <div class="form-group">
+            <label>Please list ALL current medications, vitamins, and supplements:</label>
+            <textarea name="current_medications" placeholder="Include prescription medications, over-the-counter drugs, vitamins, and herbal supplements. Include dosage if known."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Are you currently taking any of these allergy medications?</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" name="allergy_meds" value="claritin" id="med1">
+                    <label for="med1">Claritin (loratadine)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="allergy_meds" value="zyrtec" id="med2">
+                    <label for="med2">Zyrtec (cetirizine)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="allergy_meds" value="allegra" id="med3">
+                    <label for="med3">Allegra (fexofenadine)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="allergy_meds" value="benadryl" id="med4">
+                    <label for="med4">Benadryl (diphenhydramine)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="allergy_meds" value="nasal_sprays" id="med5">
+                    <label for="med5">Flonase/Nasacort (nasal sprays)</label>
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <label>Other:</label>
+                <input type="text" name="other_allergy_meds">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">MEDICAL HISTORY</div>
+        <div class="form-group">
+            <label>Please check any conditions you have or have had:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="asthma" id="condition1">
+                    <label for="condition1">Asthma</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="eczema" id="condition2">
+                    <label for="condition2">Eczema</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="sinus_infections" id="condition3">
+                    <label for="condition3">Sinus infections</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="pneumonia" id="condition4">
+                    <label for="condition4">Pneumonia</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="bronchitis" id="condition5">
+                    <label for="condition5">Bronchitis</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="high_blood_pressure" id="condition6">
+                    <label for="condition6">High blood pressure</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="heart_disease" id="condition7">
+                    <label for="condition7">Heart disease</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" name="medical_history" value="diabetes" id="condition8">
+                    <label for="condition8">Diabetes</label>
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <label>Other:</label>
+                <input type="text" name="other_conditions">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Family history of allergies or asthma:</label>
+            <textarea name="family_history" placeholder="Please describe any family history of allergies, asthma, or related conditions"></textarea>
+        </div>
+    </div>
+
+    <div class="critical">
+        <div class="section-title">IMPORTANT PRE-VISIT INSTRUCTIONS</div>
+        <p><strong>CRITICAL: If allergy testing is planned, you MUST stop the following medications 7 days before your appointment:</strong></p>
+        <ul>
+            <li>All antihistamines (Claritin, Zyrtec, Allegra, Benadryl)</li>
+            <li>Cold medications containing antihistamines</li>
+            <li>Sleep aids like Tylenol PM</li>
+        </ul>
+        <p><strong>You MAY continue:</strong> Nasal sprays (Flonase, Nasacort), asthma inhalers, and prescription medications</p>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label>I understand the pre-visit medication instructions: <span class="required">*</span></label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="instructions_understood" value="yes" id="instructions_yes">
+                    <label for="instructions_yes">Yes, I understand and will follow instructions</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="instructions_understood" value="questions" id="instructions_questions">
+                    <label for="instructions_questions">I have questions about these instructions</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="signature-section">
+        <div class="section-title">PATIENT ACKNOWLEDGMENT</div>
+        <p>I certify that the information provided is accurate and complete to the best of my knowledge. I understand that providing false information may affect my treatment and care.</p>
+        
+        <div style="margin-top: 30px;">
+            <span>Patient Signature:</span>
+            <span class="signature-line"></span>
+            <span style="margin-left: 50px;">Date:</span>
+            <span class="signature-line" style="width: 150px;"></span>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0; font-size: 12px; color: #666;">
+        <strong>For Office Use Only</strong><br>
+        Date Received: _________ | Staff Initial: _________ | Chart #: _________
+    </div>
+
+    <div class="footer">
+        <div class="clinic-name">MediCare Allergy & Wellness Center</div>
+        <div>456 Healthcare Boulevard, Suite 300 | (555) 123-4567</div>
+        <p>Please submit this form 24 hours before your appointment or arrive 15 minutes early if completing at the office.</p>
+    </div>
+</body>
+</html>

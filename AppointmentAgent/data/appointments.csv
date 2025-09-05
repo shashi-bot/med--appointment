@@ -1,0 +1,1 @@
+appointment_id,patient_id,doctor_id,appointment_date,start_time,end_time,duration_minutes,status,patient_name,doctor_name,location,appointment_type,insurance_verified,forms_sent,reminder_count,created_at
